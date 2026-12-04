@@ -7,7 +7,7 @@
 //! same. A client is issued an opaque string and sends it with every request,
 //! most often in an `X-API-Key` header and sometimes as a query parameter on
 //! the request target. This identifier is built naming one of the two places
-//! and presents what it finds there under [`xcore::mechanism::api_key`],
+//! and presents what it finds there under [`identify::mechanism::api_key`],
 //! passed.
 //!
 //! **The key is the secret, so the key is not the claim.** What goes on the
@@ -141,7 +141,7 @@ pub fn digest(key: &str) -> String {
 
 impl TransportIdentifier for ApiKey {
     fn mechanism(&self) -> Mechanism {
-        xcore::mechanism::api_key()
+        identify::mechanism::api_key()
     }
 
     fn identify(&self, arrival: &StreamArrival<'_>) -> Result<Option<Presented>, IdentifyError> {
